@@ -18,12 +18,14 @@ import {
 	Share,
 	View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
+import { SCREEN_HEADER_ROW } from "@/components/ui/screen-header";
 import { Text } from "@/components/ui/text";
 import { useBookmarks } from "@/hooks/use-bookmarks";
+import { cn } from "@/lib/utils";
 
 export default function BookmarkDetailScreen() {
 	const router = useRouter();
@@ -82,12 +84,12 @@ export default function BookmarkDetailScreen() {
 	return (
 		<SafeAreaView className="flex-1 bg-background">
 			{/* Header */}
-			<View className="flex-row items-center justify-between border-border border-b px-4 py-3">
+			<View className={cn(SCREEN_HEADER_ROW, "justify-between")}>
 				<Pressable
 					onPress={() => router.back()}
 					className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 				>
-					<ArrowLeft size={20} className="text-foreground" />
+					<Icon as={ArrowLeft} size={20} className="text-foreground" />
 				</Pressable>
 				<View className="flex-row gap-2">
 					<Pressable
@@ -114,13 +116,17 @@ export default function BookmarkDetailScreen() {
 						onPress={handleShare}
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					>
-						<Share2 size={20} className="text-muted-foreground" />
+						<Icon as={Share2} size={20} className="text-muted-foreground" />
 					</Pressable>
 					<Pressable
 						onPress={handleOpenUrl}
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					>
-						<ExternalLink size={20} className="text-muted-foreground" />
+						<Icon
+							as={ExternalLink}
+							size={20}
+							className="text-muted-foreground"
+						/>
 					</Pressable>
 				</View>
 			</View>
@@ -137,7 +143,11 @@ export default function BookmarkDetailScreen() {
 								resizeMode="contain"
 							/>
 						) : (
-							<ExternalLink size={24} className="text-muted-foreground" />
+							<Icon
+								as={ExternalLink}
+								size={24}
+								className="text-muted-foreground"
+							/>
 						)}
 					</View>
 					<View className="flex-1 gap-1">

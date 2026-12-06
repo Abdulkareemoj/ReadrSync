@@ -1,10 +1,14 @@
 import { Stack } from "expo-router";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
+import { ScreenHeader } from "@/components/ui/screen-header";
+import { Text } from "@/components/ui/text";
 
 export default function NotFoundScreen() {
 	return (
-		<>
-			<Stack.Screen options={{ title: "Oops!" }} />
+		<SafeAreaView className="flex-1 bg-background" edges={["top"]}>
+			<Stack.Screen options={{ headerShown: false }} />
+			<ScreenHeader title="Oops!" back={false} />
 			<View className="flex-1 items-center justify-center p-6">
 				<View className="items-center">
 					<Text className="mb-4 text-6xl">🤔</Text>
@@ -21,6 +25,6 @@ export default function NotFoundScreen() {
 					{/* </Link> */}
 				</View>
 			</View>
-		</>
+		</SafeAreaView>
 	);
 }

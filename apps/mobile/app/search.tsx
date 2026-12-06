@@ -1,4 +1,3 @@
-import { useNavigation } from "@react-navigation/native";
 import { ExternalLink, Filter, Search, X } from "lucide-react-native";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -10,6 +9,9 @@ import {
 	View,
 } from "react-native";
 import BookmarkCard from "@/components/bookmarks/bookmark-card";
+import { Icon } from "@/components/ui/icon";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
+import { ScreenHeader } from "@/components/ui/screen-header";
 import { useReaderStore } from "@/lib/store";
 
 interface MobileBookmarksScreenProps {
@@ -89,7 +91,6 @@ export default function MobileBookmarksScreen({
 	filter = "all",
 	tags,
 }: MobileBookmarksScreenProps) {
-	const navigation = useNavigation();
 	const bookmarks = useReaderStore((state) => state.bookmarks);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [isSearching, setIsSearching] = useState(false);
@@ -189,7 +190,7 @@ export default function MobileBookmarksScreen({
 			<View className="relative">
 				{/* Search input with better visual hierarchy */}
 				<View className="relative flex-row items-center rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
-					<Search size={20} className="mr-2 text-gray-400" />
+					<Icon as={Search} size={20} className="mr-2 text-gray-400" />
 					<TextInput
 						placeholder="Search bookmarks..."
 						value={searchQuery}
@@ -207,7 +208,7 @@ export default function MobileBookmarksScreen({
 							className="ml-2 rounded-full bg-gray-200 p-1"
 							hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
 						>
-							<X size={18} className="text-gray-600" />
+							<Icon as={X} size={18} className="text-gray-600" />
 						</TouchableOpacity>
 					)}
 				</View>
@@ -221,7 +222,7 @@ export default function MobileBookmarksScreen({
 								onPress={() => applySuggestion(suggestion)}
 								className="flex-row items-center border-gray-100 border-b px-3 py-2.5 last:border-b-0 hover:bg-gray-50 active:bg-gray-100"
 							>
-								<Search size={16} className="mr-3 text-gray-400" />
+								<Icon as={Search} size={16} className="mr-3 text-gray-400" />
 								<Text
 									className="flex-1 text-gray-700 text-sm"
 									numberOfLines={1}
@@ -285,7 +286,7 @@ export default function MobileBookmarksScreen({
 					}}
 					className="flex-row items-center rounded-full bg-blue-50 px-3 py-1.5 active:bg-blue-100"
 				>
-					<Filter size={16} className="mr-1 text-blue-600" />
+					<Icon as={Filter} size={16} className="mr-1 text-blue-600" />
 					<Text className="font-medium text-blue-600 text-sm">
 						{searchFilters.collection ||
 							(searchFilters.favorites ? "Favorites" : "All")}
@@ -303,7 +304,7 @@ export default function MobileBookmarksScreen({
 						<Text className="mr-1 font-medium text-purple-600 text-sm">
 							Tags: {searchFilters.tags.length}
 						</Text>
-						<X size={14} className="text-purple-600" />
+						<Icon as={X} size={14} className="text-purple-600" />
 					</TouchableOpacity>
 				)}
 
@@ -325,7 +326,7 @@ export default function MobileBookmarksScreen({
 						}}
 						className="flex-row items-center rounded-full bg-gray-100 px-3 py-1.5 active:bg-gray-200"
 					>
-						<X size={14} className="mr-1 text-gray-600" />
+						<Icon as={X} size={14} className="mr-1 text-gray-600" />
 						<Text className="text-gray-600 text-sm">Clear Filters</Text>
 					</TouchableOpacity>
 				)}
@@ -379,7 +380,7 @@ export default function MobileBookmarksScreen({
 				<View className="flex-1 items-center justify-center px-6 py-12">
 					{searchQuery.length > 0 ? (
 						<>
-							<Search size={48} className="mb-4 text-gray-300" />
+							<Icon as={Search} size={48} className="mb-4 text-gray-300" />
 							<Text className="mb-2 font-medium text-gray-700 text-lg">
 								No matching bookmarks
 							</Text>
@@ -389,7 +390,11 @@ export default function MobileBookmarksScreen({
 						</>
 					) : (
 						<>
-							<ExternalLink size={48} className="mb-4 text-gray-300" />
+							<Icon
+								as={ExternalLink}
+								size={48}
+								className="mb-4 text-gray-300"
+							/>
 							<Text className="mb-2 font-medium text-gray-700 text-lg">
 								No bookmarks found
 							</Text>
@@ -404,7 +409,9 @@ export default function MobileBookmarksScreen({
 	);
 
 	return (
-		<View className="flex-1 bg-background">
+		<SafeAreaView className="flex-1 bg-background" edges={["top"]}>
+			<ScreenHeader title="Search" />
+
 			{/* Enhanced search bar */}
 			{renderSearchBar()}
 
@@ -424,6 +431,6 @@ export default function MobileBookmarksScreen({
 					Skip to bookmarks list
 				</TouchableOpacity>
 			</View>
-		</View>
+		</SafeAreaView>
 	);
 }

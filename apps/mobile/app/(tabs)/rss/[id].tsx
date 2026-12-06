@@ -1,5 +1,4 @@
 import * as Haptics from "expo-haptics";
-import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
 	ArrowLeft,
@@ -24,11 +23,15 @@ import Animated, {
 	withTiming,
 } from "react-native-reanimated";
 import RenderHtml from "react-native-render-html";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useUniwind } from "uniwind";
+import { Icon } from "@/components/ui/icon";
+import { Image } from "@/components/ui/image";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
+import { SCREEN_HEADER_ROW } from "@/components/ui/screen-header";
 import { Text } from "@/components/ui/text";
 import { useFeeds } from "@/hooks/use-feeds";
 import { THEME } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 // HTML helpers
 
@@ -242,13 +245,13 @@ export default function ArticleScreen() {
 			{/* Header */}
 			<Animated.View
 				style={headerAnimatedStyle}
-				className="flex-row items-center justify-between border-border border-b bg-background/95 px-4 py-3"
+				className={cn(SCREEN_HEADER_ROW, "justify-between bg-background/95")}
 			>
 				<Pressable
 					onPress={() => router.back()}
 					className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 				>
-					<ArrowLeft size={20} className="text-foreground" />
+					<Icon as={ArrowLeft} size={20} className="text-foreground" />
 				</Pressable>
 
 				<Animated.View className="mx-3 flex-1" style={compactTitleStyle}>
@@ -268,7 +271,8 @@ export default function ArticleScreen() {
 						}}
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					>
-						<Heart
+						<Icon
+							as={Heart}
 							size={20}
 							className={
 								article.liked ? "text-red-500" : "text-muted-foreground"
@@ -283,7 +287,8 @@ export default function ArticleScreen() {
 						}}
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					>
-						<Bookmark
+						<Icon
+							as={Bookmark}
 							size={20}
 							className={
 								article.saved ? "text-blue-500" : "text-muted-foreground"
@@ -296,14 +301,18 @@ export default function ArticleScreen() {
 						disabled={!article.link}
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					>
-						<Share2 size={20} className="text-muted-foreground" />
+						<Icon as={Share2} size={20} className="text-muted-foreground" />
 					</Pressable>
 					<Pressable
 						onPress={handleOpenSource}
 						disabled={!article.link}
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					>
-						<ExternalLink size={20} className="text-muted-foreground" />
+						<Icon
+							as={ExternalLink}
+							size={20}
+							className="text-muted-foreground"
+						/>
 					</Pressable>
 				</View>
 			</Animated.View>
@@ -399,7 +408,7 @@ export default function ArticleScreen() {
 						disabled={!article.link}
 						className="flex-row items-center justify-center gap-2 rounded-xl border border-border bg-card py-3.5 active:opacity-70 disabled:opacity-40"
 					>
-						<ExternalLink size={16} className="text-foreground" />
+						<Icon as={ExternalLink} size={16} className="text-foreground" />
 						<Text className="font-medium text-foreground">
 							Open Original Article
 						</Text>

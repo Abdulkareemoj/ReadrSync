@@ -1,13 +1,13 @@
 import { router } from "expo-router";
 import { Bookmark, Rss, TrendingUp } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import ArticleCardSection from "@/components/explore/ArticleCardSection";
 import FeedDiscoveryCard from "@/components/explore/FeedDiscoveryCard";
 import FeedSearchCard from "@/components/explore/FeedSearchCard";
 import { useExploreData } from "@/components/explore/hooks";
 import YouTubeSubscribeCard from "@/components/explore/YouTubeSubscribeCard";
 import { DashboardCardMobile } from "@/components/home/dashboard-card-mobile";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { Text } from "@/components/ui/text";
 
@@ -18,8 +18,9 @@ export default function Explore() {
 		<SafeAreaView className="flex-1 bg-background" edges={["top"]}>
 			<ScreenHeader title="Explore" back={false} />
 			<ScrollView
-				className="flex-1"
+				style={{ flex: 1 }}
 				contentContainerStyle={{
+					flexGrow: 1,
 					paddingHorizontal: 16,
 					paddingTop: 16,
 					paddingBottom: 28,

@@ -3,12 +3,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import { BookmarkIcon, LayoutGrid, List, Menu } from "lucide-react-native";
 import React, { useCallback, useMemo, useState } from "react";
 import { FlatList, Linking, Pressable, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { AddBookmarkModal } from "@/components/bookmarks/add-bookmark-modal";
 import BookmarkCard from "@/components/bookmarks/bookmark-card";
 import { EditBookmarkModal } from "@/components/bookmarks/edit-bookmark-modal";
 import { CollectionsBottomSheet } from "@/components/collections-bottom-sheet";
 import { Icon } from "@/components/ui/icon";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { Text } from "@/components/ui/text";
 import { useBookmarks } from "@/hooks/use-bookmarks";
@@ -106,7 +106,7 @@ export default function Bookmarks() {
 					onPress={() => setIsSidebarOpen(true)}
 					className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 				>
-					<Menu size={20} className="text-primary" />
+					<Icon as={Menu} size={20} className="text-primary" />
 				</Pressable>
 
 				<View className="flex-row rounded-xl border border-border bg-card p-1">

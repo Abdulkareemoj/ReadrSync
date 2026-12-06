@@ -1,4 +1,4 @@
-import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import BottomSheet from "@gorhom/bottom-sheet";
 import { useRouter } from "expo-router";
 import { BookMarked, Check, Filter, Rss, Search, X } from "lucide-react-native";
 import React, {
@@ -9,18 +9,24 @@ import React, {
 	useState,
 } from "react";
 import { FlatList, Pressable, RefreshControl, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useUniwind } from "uniwind";
 import { AddFeedModal } from "@/components/rss/add-feed-modal";
 import { RssArticleCardMobile } from "@/components/rss/rss-article-card-mobile";
+import { BottomSheetView } from "@/components/ui/bottom-sheet-view";
 import { Icon } from "@/components/ui/icon";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { Text } from "@/components/ui/text";
 import { useFeeds } from "@/hooks/use-feeds";
+import { THEME } from "@/lib/theme";
 
 export default function RssScreen() {
 	const router = useRouter();
 	const bottomSheetRef = useRef<BottomSheet>(null);
 	const snapPoints = useMemo(() => ["55%", "78%"], []);
+	// Sheet chrome takes plain colours (a "hsl(var(--x))" string is not parseable here)
+	const { theme } = useUniwind();
+	const colors = theme === "dark" ? THEME.dark : THEME.light;
 	const {
 		feeds,
 		articles,
@@ -159,7 +165,7 @@ export default function RssScreen() {
 						className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 						hitSlop={8}
 					>
-						<Search size={20} className="text-muted-foreground" />
+						<Icon as={Search} size={20} className="text-muted-foreground" />
 					</Pressable>
 				}
 			/>
@@ -172,7 +178,11 @@ export default function RssScreen() {
 						onPress={() => router.push("/rss/sources")}
 						className="flex-row items-center gap-2 rounded-xl bg-secondary px-3 py-2 active:opacity-80"
 					>
-						<BookMarked size={16} className="text-secondary-foreground" />
+						<Icon
+							as={BookMarked}
+							size={16}
+							className="text-secondary-foreground"
+						/>
 						<Text className="font-medium text-secondary-foreground text-sm">
 							Sources
 						</Text>
@@ -181,7 +191,7 @@ export default function RssScreen() {
 						onPress={() => setShowBottomSheet(true)}
 						className="flex-row items-center gap-2 rounded-xl bg-secondary px-3 py-2 active:opacity-80"
 					>
-						<Filter size={16} className="text-secondary-foreground" />
+						<Icon as={Filter} size={16} className="text-secondary-foreground" />
 						<Text className="font-medium text-secondary-foreground text-sm">
 							{sortBy}
 						</Text>
@@ -240,9 +250,9 @@ export default function RssScreen() {
 				snapPoints={snapPoints}
 				enablePanDownToClose
 				onChange={handleSheetChanges}
-				backgroundStyle={{ backgroundColor: "hsl(var(--background))" }}
+				backgroundStyle={{ backgroundColor: colors.background }}
 				handleIndicatorStyle={{
-					backgroundColor: "hsl(var(--muted-foreground))",
+					backgroundColor: colors.mutedForeground,
 				}}
 			>
 				<BottomSheetView className="flex-1 px-5 pb-6">
@@ -254,7 +264,7 @@ export default function RssScreen() {
 							onPress={() => setShowBottomSheet(false)}
 							className="rounded-full bg-accent p-2 active:opacity-80"
 						>
-							<X size={20} className="text-muted-foreground" />
+							<Icon as={X} size={20} className="text-muted-foreground" />
 						</Pressable>
 					</View>
 

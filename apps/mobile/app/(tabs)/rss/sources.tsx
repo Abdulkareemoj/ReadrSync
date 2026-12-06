@@ -16,16 +16,21 @@ import {
 	Pressable,
 	View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useUniwind } from "uniwind";
 import { AddFeedModal } from "@/components/rss/add-feed-modal";
 import { EditFeedModal } from "@/components/rss/edit-feed-modal";
+import { Icon } from "@/components/ui/icon";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { Text } from "@/components/ui/text";
 import { useFeeds } from "@/hooks/use-feeds";
+import { THEME } from "@/lib/theme";
 
 export default function SourcesScreen() {
 	const { feeds, articles, addFeed, removeFeed, refreshFeed, updateFeed } =
 		useFeeds();
+	const { theme } = useUniwind();
+	const colors = theme === "dark" ? THEME.dark : THEME.light;
 
 	const [addModalOpen, setAddModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
@@ -127,7 +132,7 @@ export default function SourcesScreen() {
 					<View className="flex-row items-center gap-3 px-4 py-4">
 						{/* Feed icon */}
 						<View className="h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-							<Rss size={18} className="text-primary" />
+							<Icon as={Rss} size={18} className="text-primary" />
 						</View>
 
 						{/* Title + meta */}
@@ -155,7 +160,11 @@ export default function SourcesScreen() {
 							</View>
 						)}
 
-						<ChevronRight size={16} className="text-muted-foreground" />
+						<Icon
+							as={ChevronRight}
+							size={16}
+							className="text-muted-foreground"
+						/>
 					</View>
 
 					{/* Stats + actions bar */}
@@ -179,12 +188,13 @@ export default function SourcesScreen() {
 								hitSlop={8}
 							>
 								{isRefreshing ? (
-									<ActivityIndicator
-										size={15}
-										color="hsl(var(--muted-foreground))"
-									/>
+									<ActivityIndicator size={15} color={colors.mutedForeground} />
 								) : (
-									<RefreshCw size={15} className="text-muted-foreground" />
+									<Icon
+										as={RefreshCw}
+										size={15}
+										className="text-muted-foreground"
+									/>
 								)}
 							</Pressable>
 
@@ -197,7 +207,7 @@ export default function SourcesScreen() {
 								className="rounded-lg p-2 active:opacity-60"
 								hitSlop={8}
 							>
-								<Edit3 size={15} className="text-muted-foreground" />
+								<Icon as={Edit3} size={15} className="text-muted-foreground" />
 							</Pressable>
 
 							{/* Delete */}
@@ -209,7 +219,7 @@ export default function SourcesScreen() {
 								className="rounded-lg p-2 active:opacity-60"
 								hitSlop={8}
 							>
-								<Trash2 size={15} className="text-destructive" />
+								<Icon as={Trash2} size={15} className="text-destructive" />
 							</Pressable>
 						</View>
 					</View>
@@ -235,7 +245,7 @@ export default function SourcesScreen() {
 						onPress={() => setAddModalOpen(true)}
 						className="rounded-xl bg-primary p-2.5 active:opacity-80"
 					>
-						<Plus size={20} className="text-primary-foreground" />
+						<Icon as={Plus} size={20} className="text-primary-foreground" />
 					</Pressable>
 				}
 			/>
@@ -244,7 +254,7 @@ export default function SourcesScreen() {
 			{feeds.length === 0 ? (
 				<View className="flex-1 items-center justify-center gap-4 p-8">
 					<View className="h-16 w-16 items-center justify-center rounded-2xl bg-muted">
-						<Rss size={28} className="text-muted-foreground" />
+						<Icon as={Rss} size={28} className="text-muted-foreground" />
 					</View>
 					<View className="items-center gap-1">
 						<Text className="font-semibold text-foreground text-lg">
@@ -258,7 +268,7 @@ export default function SourcesScreen() {
 						onPress={() => setAddModalOpen(true)}
 						className="mt-2 flex-row items-center gap-2 rounded-xl bg-primary px-5 py-3 active:opacity-80"
 					>
-						<Plus size={18} className="text-primary-foreground" />
+						<Icon as={Plus} size={18} className="text-primary-foreground" />
 						<Text className="font-semibold text-primary-foreground">
 							Add your first feed
 						</Text>

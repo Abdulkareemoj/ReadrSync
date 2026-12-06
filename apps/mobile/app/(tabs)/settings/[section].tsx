@@ -1,10 +1,10 @@
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
 	isSettingsSectionKey,
 	SETTINGS_SECTIONS,
 } from "@/components/settings/registry";
+import { SafeAreaView } from "@/components/ui/safe-area-view";
 import { ScreenHeader } from "@/components/ui/screen-header";
 
 export default function SettingsSectionPage() {
@@ -20,8 +20,9 @@ export default function SettingsSectionPage() {
 			<ScreenHeader title={label} />
 
 			<ScrollView
-				className="flex-1"
+				style={{ flex: 1 }}
 				contentContainerStyle={{
+					flexGrow: 1,
 					paddingHorizontal: 16,
 					paddingTop: 16,
 					paddingBottom: 28,
