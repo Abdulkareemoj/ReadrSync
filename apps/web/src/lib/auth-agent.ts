@@ -4,7 +4,6 @@ import type {
 	AuthUserInfo,
 	IAuthAgent,
 } from "@packages/agents";
-import { refreshGoogleToken } from "./google-auth-server";
 
 const TOKEN_KEY = "google_drive_tokens";
 const CODE_VERIFIER_KEY = "oauth_code_verifier";
@@ -68,6 +67,7 @@ async function refreshAccessToken(
 	try {
 		// Token exchange runs server-side so the client secret never ships in
 		// the client bundle.
+		const { refreshGoogleToken } = await import("./google-auth-server");
 		const data = await refreshGoogleToken({ data: { refreshToken } });
 		const current = loadTokens();
 		if (current) {

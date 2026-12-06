@@ -5,7 +5,11 @@ import {
 	createRssAgent,
 	type IAgents,
 } from "@packages/agents";
-import { runFtsSetup, runMigrations, SCHEMA_VERSION } from "@packages/db";
+import {
+	runFtsSetup,
+	runMigrations,
+	SCHEMA_VERSION,
+} from "@packages/db";
 import type { DB } from "@packages/db/src/index";
 import * as schema from "@packages/db/src/schema";
 import { seedDatabase } from "@packages/db/src/seed-data";
@@ -13,6 +17,7 @@ import { createGoogleDriveSyncAgent } from "@packages/sync";
 import { drizzle } from "drizzle-orm/sql-js";
 import type { Database } from "sql.js";
 import initSqlJs from "sql.js";
+import sqlWasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import { createWebAuthAgent } from "@/lib/auth-agent";
 
 const DB_NAME = "bookmark_tool_web.db";
@@ -22,34 +27,21 @@ const IDB_STORE = "sqlite";
 const IDB_KEY = DB_NAME;
 
 function openIdb() {
-	if (typeof indexedDB === "undefined") {
-		return Promise.resolve(null);
-	}
-
-	return new Promise<IDBDatabase | null>((resolve) => {
-		try {
-			const req = indexedDB.open(IDB_DB_NAME, 1);
-			req.onupgradeneeded = () => {
-				const db = req.result;
-				if (!db.objectStoreNames.contains(IDB_STORE)) {
-					db.createObjectStore(IDB_STORE);
-				}
-			};
-			req.onsuccess = () => resolve(req.result);
-			req.onerror = () => resolve(null);
-			req.onblocked = () => resolve(null);
-		} catch {
-			resolve(null);
-		}
+	return new Promise<IDBDatabase>((resolve, reject) => {
+		const req = indexedDB.open(IDB_DB_NAME, 1);
+		req.onupgradeneeded = () => {
+			const db = req.result;
+			if (!db.objectStoreNames.contains(IDB_STORE)) {
+				db.createObjectStore(IDB_STORE);
+			}
+		};
+		req.onsuccess = () => resolve(req.result);
+		req.onerror = () => reject(req.error);
 	});
 }
 
 async function idbGet(key: string) {
 	const db = await openIdb();
-	if (!db) {
-		return undefined;
-	}
-
 	try {
 		return await new Promise<ArrayBuffer | undefined>((resolve, reject) => {
 			const tx = db.transaction(IDB_STORE, "readonly");
@@ -65,10 +57,6 @@ async function idbGet(key: string) {
 
 async function idbSet(key: string, value: ArrayBuffer) {
 	const db = await openIdb();
-	if (!db) {
-		return;
-	}
-
 	try {
 		await new Promise<void>((resolve, reject) => {
 			const tx = db.transaction(IDB_STORE, "readwrite");
@@ -174,30 +162,21 @@ function setupPersistence(client: Database) {
 	return { persistNow };
 }
 
-let initializedAgents: {
-	bookmarkAgent: ReturnType<typeof createBookmarkAgent>;
-	collectionAgent: ReturnType<typeof createCollectionAgent>;
-	rssAgent: ReturnType<typeof createRssAgent>;
-	highlightAgent: ReturnType<typeof createHighlightAgent>;
-	syncAgent: ReturnType<typeof createGoogleDriveSyncAgent>;
-	authAgent: ReturnType<typeof createWebAuthAgent>;
-} | null = null;
+let initializedAgents: IAgents | null = null;
 
-// initialize the Drizzle client and agents asynchronously
+// Function to initialize the Drizzle client and agents asynchronously
 export async function initializeWebAgents() {
 	if (initializedAgents) {
 		return initializedAgents;
 	}
 
-	// Initialize sql.js (loads WASM)
-	// Then tell sql.js where to find the WASM file
+	// 1. Initialize sql.js (loads WASM)
+	// Tell sql.js where to find the WASM file
 	const SQL = await initSqlJs({
-		locateFile: () => {
-			return "/sql-wasm.wasm";
-		},
+		locateFile: () => sqlWasmUrl,
 	});
 
-	// Create in-memory database client
+	// 2. Create an in-memory database client
 	// NOTE: This is in-memory by default. Persistence requires manual handling (e.g., saving/loading to IndexedDB).
 	const saved =
 		typeof indexedDB !== "undefined" ? await idbGet(IDB_KEY) : undefined;
@@ -207,22 +186,22 @@ export async function initializeWebAgents() {
 
 	const { persistNow } = setupPersistence(client);
 
-	// Run migrations directly on sql.js client
+	// 3. Run migrations directly on sql.js client
 	const drizzleDb = drizzle(client, { schema });
 	await runMigrations(drizzleDb as unknown as DB);
 	await runFtsSetup(drizzleDb as unknown as DB);
 	await persistNow();
 	console.log(`[Web DB] Schema initialized to version ${SCHEMA_VERSION}`);
 
-	// Initialize Drizzle client
+	// 4. Initialize Drizzle client
 	const db = drizzle(client, { schema });
 
-	// Dev-only: populate a fresh database with sample content
+	// Dev-only: production installs start with an empty database.
 	if (import.meta.env.DEV) {
 		await seedDatabase(db);
 	}
 	await persistNow();
-	// We assert the type to the generic DB union type for agent compatibility accross platforms
+	// We assert the type to the generic DB union type for agent compatibility
 	const genericDb = db as unknown as DB;
 	const bookmarkAgent = createBookmarkAgent(genericDb);
 	const collectionAgent = createCollectionAgent(genericDb);
@@ -236,7 +215,7 @@ export async function initializeWebAgents() {
 		highlightAgent,
 	});
 
-	initializedAgents = {
+	const agents: IAgents = {
 		bookmarkAgent,
 		collectionAgent,
 		rssAgent,
@@ -244,14 +223,15 @@ export async function initializeWebAgents() {
 		syncAgent,
 		authAgent,
 	};
-	return initializedAgents;
+	initializedAgents = agents;
+	return agents;
 }
-// Should be easy enough
+
 export function getInitializedWebAgents(): IAgents {
 	if (!initializedAgents) {
 		throw new Error(
 			"Agents not initialized. Call initializeWebAgents() first.",
 		);
 	}
-	return initializedAgents as IAgents;
+	return initializedAgents;
 }
