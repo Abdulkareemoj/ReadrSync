@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
-import { exchangeGoogleCode } from "@/lib/google-auth-server";
 
 export const Route = createFileRoute("/auth/callback")({
 	component: AuthCallbackComponent,
@@ -30,6 +29,7 @@ async function exchangeCodeForTokens(
 	try {
 		// The code-for-token exchange runs server-side so the client secret
 		// never ships in the client bundle.
+		const { exchangeGoogleCode } = await import("@/lib/google-auth-server");
 		const data = await exchangeGoogleCode({
 			data: { code, codeVerifier, redirectUri: getRedirectUri() },
 		});

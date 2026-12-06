@@ -7,6 +7,9 @@ import viteTsConfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig({
 	envDir: path.resolve(import.meta.dirname, "../../"),
+	optimizeDeps: {
+		include: ["@tanstack/react-router", "react/jsx-runtime"],
+	},
 	plugins: [
 		viteTsConfigPaths({
 			projects: ["./tsconfig.json"],
