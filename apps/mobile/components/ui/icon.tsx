@@ -11,6 +11,8 @@ function IconImpl({ as: IconComponent, ...props }: IconProps) {
 }
 
 const StyledIcon = withUniwind(IconImpl, {
+	// Props of the underlying SVG rather than of `style`: the SVG only reads
+	// its colour and size from its own props.
 	size: {
 		fromClassName: "className",
 		styleProperty: "width",
@@ -18,6 +20,10 @@ const StyledIcon = withUniwind(IconImpl, {
 	color: {
 		fromClassName: "className",
 		styleProperty: "color",
+	},
+	// Everything else the class string carries (margins, opacity, positioning).
+	style: {
+		fromClassName: "className",
 	},
 });
 
@@ -41,11 +47,23 @@ const StyledIcon = withUniwind(IconImpl, {
  * @param {number} size - Icon size (overrides the size class).
  * @param {...LucideProps} ...props - Additional Lucide icon props passed to the "as" icon.
  */
-function Icon({ as: IconComponent, className, ...props }: IconProps) {
+function Icon({
+	as: IconComponent,
+	className,
+	size,
+	style,
+	...props
+}: IconProps) {
 	return (
 		<StyledIcon
 			as={IconComponent}
 			className={cn("size-5 text-foreground", className)}
+			size={size}
+			// The class string is mapped to `style` as well, so pin the size there
+			// too when one is given: an explicit `size` always wins.
+			style={
+				size === undefined ? style : [{ width: size, height: size }, style]
+			}
 			{...props}
 		/>
 	);

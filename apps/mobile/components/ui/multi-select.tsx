@@ -2,6 +2,7 @@ import { Check, Plus, X } from "lucide-react-native";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, TextInput, View } from "react-native";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { Text } from "./text";
 
@@ -262,7 +263,7 @@ export function MultiSelect({
 								hitSlop={8}
 								className="ml-0.5 rounded-sm p-0.5 active:bg-muted"
 							>
-								<X size={12} className="text-muted-foreground" />
+								<Icon as={X} size={12} className="text-muted-foreground" />
 							</Pressable>
 						)}
 					</View>
@@ -299,7 +300,7 @@ export function MultiSelect({
 						hitSlop={8}
 						className="rounded-sm p-0.5 active:bg-muted"
 					>
-						<X size={14} className="text-muted-foreground" />
+						<Icon as={X} size={14} className="text-muted-foreground" />
 					</Pressable>
 				)}
 			</View>
@@ -361,7 +362,7 @@ export function MultiSelect({
 													{option.label}
 												</Text>
 												{isSelected && (
-													<Check size={16} className="text-primary" />
+													<Icon as={Check} size={16} className="text-primary" />
 												)}
 											</Pressable>
 										);
@@ -374,7 +375,11 @@ export function MultiSelect({
 										onPress={handleCreate}
 										className="flex-row items-center gap-2 px-3 py-2.5 active:bg-accent"
 									>
-										<Plus size={16} className="text-muted-foreground" />
+										<Icon
+											as={Plus}
+											size={16}
+											className="text-muted-foreground"
+										/>
 										<Text className="text-foreground text-sm">
 											Create &ldquo;{inputValue.trim()}&rdquo;
 										</Text>

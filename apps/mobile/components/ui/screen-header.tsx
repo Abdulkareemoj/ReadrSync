@@ -3,13 +3,26 @@ import { ArrowLeft, Search, X } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
+import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
+import { cn } from "@/lib/utils";
+
+/**
+ * The geometry every screen header shares: a fixed-height row so the title and
+ * its underline sit at the same place whether or not the screen has action
+ * buttons (a 42dp button would otherwise make the row 18dp taller). Screens
+ * with a custom header (the detail pages) spread this onto their own row
+ * instead of restating it.
+ */
+export const SCREEN_HEADER_ROW =
+	"h-14 flex-row items-center border-border border-b px-4";
 
 /**
  * The one mobile header pattern: a compact border-bottom row — back chevron
  * when the screen is pushed, title left, at most one action right. Rendered
- * inside the screen's SafeAreaView (edges={["top"]}).
+ * as a direct child of the screen's SafeAreaView (never inside a ScrollView,
+ * or it picks up the scroll container's padding and drifts down the screen).
  *
  * Pass `search` to get the expand-in-place search input: the search button
  * swaps the title for a text input and calls back on every keystroke.
@@ -29,14 +42,14 @@ export function ScreenHeader({
 	const [editing, setEditing] = useState(false);
 
 	return (
-		<View className="flex-row items-center gap-2 border-border border-b px-4 py-2.5">
+		<View className={cn(SCREEN_HEADER_ROW, "gap-2")}>
 			{back && (
 				<Pressable
 					onPress={() => router.back()}
 					className="rounded-xl border border-border bg-card p-2.5 active:opacity-80"
 					hitSlop={8}
 				>
-					<ArrowLeft size={20} className="text-foreground" />
+					<Icon as={ArrowLeft} size={20} className="text-foreground" />
 				</Pressable>
 			)}
 			{search && editing ? (
@@ -68,9 +81,9 @@ export function ScreenHeader({
 					hitSlop={8}
 				>
 					{editing ? (
-						<X size={20} className="text-foreground" />
+						<Icon as={X} size={20} className="text-foreground" />
 					) : (
-						<Search size={20} className="text-muted-foreground" />
+						<Icon as={Search} size={20} className="text-muted-foreground" />
 					)}
 				</Pressable>
 			)}
