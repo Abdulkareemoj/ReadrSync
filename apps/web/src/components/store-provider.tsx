@@ -2,7 +2,6 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import type { StoreApi } from "zustand";
 import { wireWebFetchArticleContent } from "@/lib/article-content";
-import { initializeWebAgents } from "@/lib/db";
 import { initializeReaderStore, type ReaderState } from "@/lib/store";
 
 interface StoreProviderProps {
@@ -29,7 +28,13 @@ export function StoreProvider({ children }: StoreProviderProps) {
 					return;
 				}
 
+				const { initializeWebAgents } = await import("@/lib/db");
 				const agents = await initializeWebAgents();
+				(
+					window as unknown as {
+						__BOOKMARKREADER_AGENTS__?: unknown;
+					}
+				).__BOOKMARKREADER_AGENTS__ = agents;
 				const store = initializeReaderStore(
 					agents,
 				) as unknown as InitializedStore;

@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import Row from "./Row";
-import SectionHeading from "./SectionHeading";
 import StatusDot from "./StatusDot";
 
 type Props = {
@@ -42,11 +41,6 @@ export default function CloudSyncSection({
 }: Props) {
 	return (
 		<section>
-			<SectionHeading
-				title="Cloud sync"
-				description="Keep bookmarks, feeds, and reading progress in sync across your devices"
-			/>
-
 			<div className="rounded-xl border border-border p-4">
 				{isAuthenticated ? (
 					<div className="flex items-center justify-between">

@@ -13,7 +13,6 @@ import { Separator } from "@/components/ui/separator";
 import type { ExportFormat } from "@/lib/sync";
 import { cn } from "@/lib/utils";
 import Row from "./Row";
-import SectionHeading from "./SectionHeading";
 
 type Props = {
 	exportFormat: ExportFormat;
@@ -38,11 +37,6 @@ export default function DataSection({
 
 	return (
 		<section>
-			<SectionHeading
-				title="Data"
-				description="Export, import, or clear data stored on this device"
-			/>
-
 			<div className="flex flex-col gap-4">
 				<div className="rounded-xl border border-border p-4">
 					<div className="flex items-center justify-between">

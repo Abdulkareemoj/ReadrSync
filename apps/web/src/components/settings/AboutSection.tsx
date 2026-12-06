@@ -1,13 +1,8 @@
 import Row from "./Row";
-import SectionHeading from "./SectionHeading";
 
 export default function AboutSection() {
 	return (
 		<section>
-			<SectionHeading
-				title="About"
-				description="App version and build information"
-			/>
 			<div>
 				<Row label="Version">
 					<span className="text-muted-foreground text-sm">1.0.0</span>
