@@ -1,6 +1,3 @@
-
-
-
 <div align="center">
 
 <!-- <img src="./media/logo.png" alt="ReadrSync logo" width="120" /> -->
