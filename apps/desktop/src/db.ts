@@ -13,6 +13,7 @@ import { appDataDir } from "@tauri-apps/api/path";
 import { mkdir, readFile, writeFile } from "@tauri-apps/plugin-fs";
 import { drizzle } from "drizzle-orm/sql-js";
 import initSqlJs, { type Database as SqlJsDatabase } from "sql.js";
+import sqlWasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import { createDesktopAuthAgent } from "./auth-agent";
 import { createDesktopFileStore } from "./file-store";
 
@@ -87,7 +88,7 @@ export async function initializeTauriAgents() {
 	}
 
 	const SQL = await initSqlJs({
-		locateFile: (file: string) => "/sql-wasm.wasm",
+		locateFile: () => sqlWasmUrl,
 	});
 
 	// Load existing DB or create new one
