@@ -1,4 +1,4 @@
-import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import BottomSheet from "@gorhom/bottom-sheet";
 import type { CollectionTreeNode } from "@packages/agents";
 import { router } from "expo-router";
 import {
@@ -14,8 +14,12 @@ import {
 } from "lucide-react-native";
 import React, { useCallback, useMemo, useRef } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { useUniwind } from "uniwind";
+import { BottomSheetView } from "@/components/ui/bottom-sheet-view";
+import { Icon } from "@/components/ui/icon";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import { useCollectionsStore, useReaderStore } from "@/lib/store";
+import { THEME } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { AddBookmarkModal } from "./bookmarks/add-bookmark-modal";
 
@@ -36,6 +40,9 @@ export function CollectionsBottomSheet({
 	const { addBookmark } = useBookmarks();
 	const collectionTree = useReaderStore((s) => s.collections);
 	const bottomSheetRef = useRef<BottomSheet>(null);
+	// Sheet chrome takes plain colours (a "hsl(var(--x))" string is not parseable here)
+	const { theme } = useUniwind();
+	const colors = theme === "dark" ? THEME.dark : THEME.light;
 
 	const snapPoints = useMemo(() => ["60%", "80%"], []);
 
@@ -131,10 +138,10 @@ export function CollectionsBottomSheet({
 			enablePanDownToClose={true}
 			onChange={handleSheetChanges}
 			backgroundStyle={{
-				backgroundColor: "hsl(var(--background))",
+				backgroundColor: colors.background,
 			}}
 			handleIndicatorStyle={{
-				backgroundColor: "hsl(var(--muted-foreground))",
+				backgroundColor: colors.mutedForeground,
 				width: 40,
 				height: 4,
 			}}
@@ -144,17 +151,13 @@ export function CollectionsBottomSheet({
 			}}
 		>
 			<BottomSheetView className="flex-1">
-				<View className="flex-row justify-center py-2">
-					<View className="h-1 w-12 rounded-full bg-muted-foreground/30" />
-				</View>
-
 				<View className="flex-row items-center justify-between border-border border-b px-6 py-4">
 					<Text className="font-bold text-foreground text-xl">Collections</Text>
 					<TouchableOpacity
 						onPress={onClose}
 						className="rounded-full bg-accent p-2"
 					>
-						<X size={20} className="text-muted-foreground" />
+						<Icon as={X} size={20} className="text-muted-foreground" />
 					</TouchableOpacity>
 				</View>
 
@@ -162,27 +165,28 @@ export function CollectionsBottomSheet({
 					<Text className="mb-4 px-2 font-bold text-[10px] text-muted-foreground uppercase tracking-widest">
 						Views
 					</Text>
-					{navItems.map((item) => {
-						const Icon = item.icon;
-						return (
-							<TouchableOpacity
-								key={item.id}
-								onPress={() => navigateTo(item.href)}
-								className="mb-2 flex-row items-center rounded-xl px-4 py-3 active:bg-accent"
-							>
-								<Icon size={20} className="text-muted-foreground" />
-								<Text className="ml-3 font-semibold text-foreground">
-									{item.name}
-								</Text>
-							</TouchableOpacity>
-						);
-					})}
+					{navItems.map((item) => (
+						<TouchableOpacity
+							key={item.id}
+							onPress={() => navigateTo(item.href)}
+							className="mb-2 flex-row items-center rounded-xl px-4 py-3 active:bg-accent"
+						>
+							<Icon
+								as={item.icon}
+								size={20}
+								className="text-muted-foreground"
+							/>
+							<Text className="ml-3 font-semibold text-foreground">
+								{item.name}
+							</Text>
+						</TouchableOpacity>
+					))}
 
 					<Text className="mt-6 mb-4 px-2 font-bold text-[10px] text-muted-foreground uppercase tracking-widest">
 						Filters
 					</Text>
 					{collections.map((collection) => {
-						const Icon = getCollectionIcon(
+						const collectionIcon = getCollectionIcon(
 							collection.id,
 							(collection as any).depth ?? 0,
 						);
@@ -203,6 +207,7 @@ export function CollectionsBottomSheet({
 								)}
 							>
 								<Icon
+									as={collectionIcon}
 									size={20}
 									className={cn(
 										isActive ? "text-primary" : "text-muted-foreground",

@@ -12,6 +12,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Text } from "@/components/ui/text";
@@ -159,7 +160,7 @@ export function EditFeedModal({
 									}
 									className="w-full"
 								>
-									<Check size={18} color="white" className="mr-2" />
+									<Icon as={Check} size={18} color="white" className="mr-2" />
 									<Text className="font-semibold text-white">Save Changes</Text>
 								</Button>
 							)}
@@ -170,7 +171,7 @@ export function EditFeedModal({
 							variant="destructive"
 							className="w-full"
 						>
-							<Trash2 size={18} color="white" className="mr-2" />
+							<Icon as={Trash2} size={18} color="white" className="mr-2" />
 							<Text className="font-semibold text-white">Remove Feed</Text>
 						</Button>
 					</View>

@@ -13,6 +13,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Option } from "@/components/ui/multi-select";
@@ -130,7 +131,7 @@ export function AddBookmarkModal({ onAddBookmark }: AddBookmarkModalProps) {
 		>
 			<DialogTrigger asChild>
 				<Button variant="default" className="w-full shadow-lg">
-					<Plus size={20} color="white" className="mr-2" />
+					<Icon as={Plus} size={20} color="white" className="mr-2" />
 					<Text className="font-semibold text-white">Add Bookmark</Text>
 				</Button>
 			</DialogTrigger>

@@ -1,6 +1,6 @@
-import { Image } from "expo-image";
 import { router } from "expo-router";
 import { Pressable, View } from "react-native";
+import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
 import { useReaderStore } from "@/lib/store";
 

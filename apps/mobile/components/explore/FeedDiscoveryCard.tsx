@@ -8,6 +8,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import FeedRow from "./FeedRow";
@@ -45,7 +46,7 @@ export default function FeedDiscoveryCard({
 		<Card>
 			<CardHeader>
 				<View className="flex-row items-center gap-2">
-					<Link2 size={16} className="text-primary" />
+					<Icon as={Link2} size={16} className="text-primary" />
 					<CardTitle>Discover Feeds</CardTitle>
 				</View>
 				<CardDescription>

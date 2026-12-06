@@ -12,6 +12,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import FeedRow from "./FeedRow";
 
@@ -56,7 +57,7 @@ export default function FeedSearchCard({
 		<Card>
 			<CardHeader>
 				<View className="flex-row items-center gap-2">
-					<TrendingUp size={16} className="text-primary" />
+					<Icon as={TrendingUp} size={16} className="text-primary" />
 					<CardTitle>Search Feeds</CardTitle>
 				</View>
 				<CardDescription>
@@ -67,7 +68,11 @@ export default function FeedSearchCard({
 				<View className="gap-2">
 					<View className="flex-row items-center gap-2">
 						<View className="flex-1 flex-row items-center rounded-lg border border-border bg-muted/40 px-3">
-							<Search size={16} className="mr-2 text-muted-foreground" />
+							<Icon
+								as={Search}
+								size={16}
+								className="mr-2 text-muted-foreground"
+							/>
 							<TextInput
 								placeholder="e.g. machine learning, cooking, finance"
 								placeholderTextColor="#9ca3af"

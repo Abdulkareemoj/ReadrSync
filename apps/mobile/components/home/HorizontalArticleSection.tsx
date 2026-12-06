@@ -1,12 +1,13 @@
 import type { Article, Feed } from "@packages/store";
-import type React from "react";
+import type { LucideIcon } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import HomeArticleCard from "./HomeArticleCard";
 
 type Props = {
 	title: string;
-	icon: React.ComponentType<{ size?: number; className?: string }>;
+	icon: LucideIcon;
 	iconClass?: string;
 	articles: Article[];
 	feeds: Feed[];
@@ -14,7 +15,7 @@ type Props = {
 
 export default function HorizontalArticleSection({
 	title,
-	icon: Icon,
+	icon,
 	iconClass,
 	articles,
 	feeds,
@@ -25,7 +26,7 @@ export default function HorizontalArticleSection({
 		<View className="mt-7">
 			<View className="mb-3 flex-row items-center justify-between">
 				<Text className="font-semibold text-lg">{title}</Text>
-				{Icon && <Icon size={18} className={iconClass} />}
+				<Icon as={icon} size={18} className={iconClass} />
 			</View>
 			<ScrollView
 				horizontal

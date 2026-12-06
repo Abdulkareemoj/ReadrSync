@@ -1,6 +1,7 @@
 import { Flame } from "lucide-react-native";
 import { View } from "react-native";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 
 type Props = {
@@ -15,7 +16,7 @@ export default function ReadingStreakCard({ currentStreak }: Props) {
 			<Card>
 				<CardHeader>
 					<View className="flex-row items-center gap-2">
-						<Flame size={20} className="text-orange-500" />
+						<Icon as={Flame} size={20} className="text-orange-500" />
 						<CardTitle>Reading Streak</CardTitle>
 					</View>
 				</CardHeader>

@@ -27,7 +27,7 @@ export default function TagCloud({ tags }: Props) {
 		<View className="mt-7">
 			<View className="mb-3 flex-row items-center justify-between">
 				<View className="flex-row items-center gap-2">
-					<Tag size={18} className="text-blue-500" />
+					<Icon as={Tag} size={18} className="text-blue-500" />
 					<Text className="font-semibold text-lg">Popular Tags</Text>
 				</View>
 

@@ -1,8 +1,9 @@
 import type { Article, Feed } from "@packages/store";
-import { Image } from "expo-image";
 import { router } from "expo-router";
 import { Rss } from "lucide-react-native";
 import { Pressable, View } from "react-native";
+import { Icon } from "@/components/ui/icon";
+import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
 
 type Props = {
@@ -25,7 +26,7 @@ export default function HomeArticleCard({ article, feed }: Props) {
 			) : (
 				<View className="h-32 w-full items-center justify-center bg-muted/50">
 					<View className="flex-col items-center gap-1">
-						<Rss size={28} className="text-muted-foreground/60" />
+						<Icon as={Rss} size={28} className="text-muted-foreground/60" />
 						<Text className="text-muted-foreground/40 text-xs">No image</Text>
 					</View>
 				</View>

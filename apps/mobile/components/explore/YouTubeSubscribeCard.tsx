@@ -7,6 +7,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 
@@ -29,7 +30,7 @@ export default function YouTubeSubscribeCard({
 		<Card>
 			<CardHeader>
 				<View className="flex-row items-center gap-2">
-					<Film size={16} className="text-red-500" />
+					<Icon as={Film} size={16} className="text-red-500" />
 					<CardTitle>Subscribe to YouTube Channels</CardTitle>
 				</View>
 				<CardDescription>

@@ -10,6 +10,7 @@ import {
 import React, { memo } from "react";
 import { Image, Pressable, View } from "react-native";
 import { Card, CardContent } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +47,11 @@ function RssArticleCardMobileBase({
 						/>
 					) : (
 						<View className="h-24 w-24 items-center justify-center rounded-l-lg bg-muted">
-							<ImageIcon size={20} className="text-muted-foreground" />
+							<Icon
+								as={ImageIcon}
+								size={20}
+								className="text-muted-foreground"
+							/>
 						</View>
 					)}
 
@@ -74,7 +79,11 @@ function RssArticleCardMobileBase({
 				{/* Footer bar */}
 				<View className="flex-row items-center justify-between border-border/50 border-t px-4 py-1.5">
 					<View className="min-w-0 shrink-1 flex-row items-center gap-2">
-						<LinkIcon size={12} className="shrink-0 text-muted-foreground" />
+						<Icon
+							as={LinkIcon}
+							size={12}
+							className="shrink-0 text-muted-foreground"
+						/>
 						<Text
 							className="shrink-1 font-medium text-muted-foreground text-xs"
 							numberOfLines={1}

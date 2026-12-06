@@ -1,6 +1,7 @@
 import type { Article, Feed } from "@packages/store";
 import { Rss } from "lucide-react-native";
 import { ScrollView, View } from "react-native";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import HomeArticleCard from "./HomeArticleCard";
 
@@ -16,7 +17,7 @@ export default function FromYourFeedsSection({ articlesByFeed }: Props) {
 		<View className="mt-7">
 			<View className="mb-3 flex-row items-center justify-between">
 				<Text className="font-semibold text-lg">From Your Feeds</Text>
-				<Rss size={18} className="text-purple-500" />
+				<Icon as={Rss} size={18} className="text-purple-500" />
 			</View>
 			{articlesByFeed.map(
 				({ feed, articles }) =>

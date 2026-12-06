@@ -1,4 +1,4 @@
-import type React from "react";
+import type { LucideIcon } from "lucide-react-native";
 import { View } from "react-native";
 import {
 	Card,
@@ -7,11 +7,12 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import EmptyCard from "./EmptyCard";
 import SmallArticleCard from "./SmallArticleCard";
 
 type Props = {
-	icon: React.ComponentType<{ size?: number; className?: string }>;
+	icon: LucideIcon;
 	iconClass?: string;
 	title: string;
 	description: string;
@@ -22,7 +23,7 @@ type Props = {
 };
 
 export default function ArticleCardSection({
-	icon: Icon,
+	icon,
 	iconClass,
 	title,
 	description,
@@ -35,7 +36,7 @@ export default function ArticleCardSection({
 		<Card>
 			<CardHeader>
 				<View className="flex-row items-center gap-2">
-					<Icon size={16} className={iconClass} />
+					<Icon as={icon} size={16} className={iconClass} />
 					<CardTitle>{title}</CardTitle>
 				</View>
 				<CardDescription>{description}</CardDescription>

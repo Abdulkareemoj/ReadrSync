@@ -8,6 +8,7 @@ import {
 import { memo } from "react";
 import { Image, Pressable, View } from "react-native";
 import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 
 interface BookmarkCardProps {
@@ -60,7 +61,11 @@ function BookmarkCard({
 						</View>
 					) : (
 						<View className="size-14 items-center justify-center rounded-2xl bg-background shadow-sm">
-							<ExternalLink size={28} className="text-muted-foreground" />
+							<Icon
+								as={ExternalLink}
+								size={28}
+								className="text-muted-foreground"
+							/>
 						</View>
 					)}
 				</View>
@@ -102,7 +107,7 @@ function BookmarkCard({
 								onPress={onEdit}
 								className="rounded-md p-2 active:bg-accent"
 							>
-								<Edit size={16} className="text-muted-foreground" />
+								<Icon as={Edit} size={16} className="text-muted-foreground" />
 							</Pressable>
 						)}
 						<Pressable
@@ -129,7 +134,7 @@ function BookmarkCard({
 							onPress={onDelete}
 							className="rounded-md p-2 active:bg-accent"
 						>
-							<Trash2 size={16} className="text-red-500" />
+							<Icon as={Trash2} size={16} className="text-red-500" />
 						</Pressable>
 					</View>
 				</View>

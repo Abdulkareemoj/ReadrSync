@@ -1,5 +1,6 @@
 import { Rss } from "lucide-react-native";
 import { TouchableOpacity, View } from "react-native";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 
 type Props = {
@@ -12,7 +13,7 @@ export default function EmptyCard({ title, desc, action }: Props) {
 	return (
 		<View className="flex flex-col items-center justify-center gap-2 py-10">
 			<View className="mb-1 flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-muted/40">
-				<Rss size={16} className="text-muted-foreground" />
+				<Icon as={Rss} size={16} className="text-muted-foreground" />
 			</View>
 			<Text className="text-center font-medium text-foreground text-sm">
 				{title}
