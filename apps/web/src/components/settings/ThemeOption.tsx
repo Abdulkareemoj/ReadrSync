@@ -13,7 +13,7 @@ export default function ThemeOption({ id, value, label, icon: Icon }: Props) {
 	const isDark = value === "dark";
 
 	return (
-		<div className="relative flex w-full flex-col gap-3 rounded-xl border border-input p-3 shadow-xs outline-none transition-colors has-data-checked:border-foreground has-data-checked:ring-1 has-data-checked:ring-foreground hover:border-foreground/40">
+		<div className="relative flex w-full flex-col gap-3 rounded-xl border border-input p-3 shadow-xs outline-none transition-colors hover:border-foreground/40 has-data-checked:border-foreground has-data-checked:ring-1 has-data-checked:ring-foreground">
 			<Label htmlFor={id} className="cursor-pointer">
 				<div
 					className={cn(

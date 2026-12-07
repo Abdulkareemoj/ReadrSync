@@ -44,7 +44,9 @@ export default function AppearanceSection({
 				</fieldset>
 
 				<fieldset>
-					<legend className="mb-3 font-medium text-sm">Reading font size</legend>
+					<legend className="mb-3 font-medium text-sm">
+						Reading font size
+					</legend>
 					<RadioGroup
 						value={readerFontSize}
 						onValueChange={onFontSizeChange}
@@ -55,7 +57,7 @@ export default function AppearanceSection({
 							return (
 								<div
 									key={fs.value}
-									className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-xl border border-input p-4 shadow-xs outline-none transition-colors has-data-checked:border-foreground has-data-checked:ring-1 has-data-checked:ring-foreground hover:border-foreground/40"
+									className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-xl border border-input p-4 shadow-xs outline-none transition-colors hover:border-foreground/40 has-data-checked:border-foreground has-data-checked:ring-1 has-data-checked:ring-foreground"
 								>
 									<span
 										className="font-medium text-foreground leading-none"
@@ -65,7 +67,7 @@ export default function AppearanceSection({
 									</span>
 									<Label
 										htmlFor={optionId}
-										className="cursor-pointer justify-center text-muted-foreground text-xs font-normal after:absolute after:inset-0"
+										className="cursor-pointer justify-center font-normal text-muted-foreground text-xs after:absolute after:inset-0"
 									>
 										{fs.label}
 									</Label>

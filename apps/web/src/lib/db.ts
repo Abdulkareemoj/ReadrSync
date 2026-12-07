@@ -5,11 +5,7 @@ import {
 	createRssAgent,
 	type IAgents,
 } from "@packages/agents";
-import {
-	runFtsSetup,
-	runMigrations,
-	SCHEMA_VERSION,
-} from "@packages/db";
+import { runFtsSetup, runMigrations, SCHEMA_VERSION } from "@packages/db";
 import type { DB } from "@packages/db/src/index";
 import * as schema from "@packages/db/src/schema";
 import { seedDatabase } from "@packages/db/src/seed-data";
