@@ -1,6 +1,6 @@
 {
-  "short_name": "TanStack App",
-  "name": "Create TanStack App Sample",
+  "short_name": "ReadrSync",
+  "name": "ReadrSync — Bookmarks and RSS, everywhere you read",
   "icons": [
     {
       "src": "favicon.ico",
