@@ -8,20 +8,20 @@ import { PromoBand } from "@/components/promo-band";
 export const Route = createFileRoute("/")({
 	head: () => ({
 		meta: [
-			{ title: "ReadrSync, Bookmarks and RSS, everywhere you read" },
+			{ title: "ReadrSync, your links and feeds on every device" },
 			{
 				name: "description",
 				content:
-					"ReadrSync keeps your links and feeds on every device. Local-first, offline-ready, optional Google Drive sync. Free in beta.",
+					"Save links, follow RSS and Atom feeds, and read offline with full-text search. Local-first, no account required. Optional Google Drive sync. Free during beta.",
 			},
 			{
 				property: "og:title",
-				content: "ReadrSync, Bookmarks and RSS, everywhere you read",
+				content: "ReadrSync, your links and feeds on every device",
 			},
 			{
 				property: "og:description",
 				content:
-					"Save links, follow feeds and read anywhere. Local-first with optional Google Drive sync. Free while in beta.",
+					"Save links, follow RSS and Atom feeds, and read offline. Local-first, no account required. Optional Google Drive sync. Free during beta.",
 			},
 			{ property: "og:type", content: "website" },
 			{ name: "twitter:card", content: "summary_large_image" },

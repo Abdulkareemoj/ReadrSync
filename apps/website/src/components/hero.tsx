@@ -52,14 +52,22 @@ export default function Hero() {
 	return (
 		<section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background px-6 pt-28 pb-16">
 			<div className="flex flex-col items-center text-center">
-				<h1 className="text-foreground text-hero">ReadrSync</h1>
+				<h1 className="text-foreground text-hero">
+					Your links and feeds, on every device
+				</h1>
 				<p className="mt-2 text-muted-foreground text-promo">
-					Every link and every feed, on every device
+					Local-first, no account required.
+				</p>
+				<p className="mt-4 max-w-[620px] text-[15px] text-graphite leading-[22px]">
+					Save any page with auto-fetched title, description, and favicon.
+					Subscribe to RSS and Atom feeds, including YouTube channels. Read
+					offline with full-text search. Your data stays in SQLite on your
+					device unless you choose Google Drive sync.
 				</p>
 
 				<div className="mt-8 flex w-full max-w-[420px] flex-col items-center gap-3 sm:max-w-none sm:flex-row sm:justify-center sm:gap-4">
-					<a href="/download" className="w-full sm:w-auto">
-						<Button size="cta">Get ReadrSync</Button>
+					<a href="/web" className="w-full sm:w-auto">
+						<Button size="cta">Open the web app</Button>
 					</a>
 					<a href="#how-it-works" className="w-full sm:w-auto">
 						<Button variant="secondary" size="cta">

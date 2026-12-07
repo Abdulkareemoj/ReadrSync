@@ -9,7 +9,7 @@ const navItems = [
 	{ label: "Features", href: "/#features" },
 	{ label: "How it works", href: "/#how-it-works" },
 	{ label: "Screens", href: "/#screens" },
-	{ label: "Reviews", href: "/#reviews" },
+	{ label: "Download", href: "/download" },
 ];
 
 export default function Header() {

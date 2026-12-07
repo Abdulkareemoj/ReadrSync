@@ -114,11 +114,12 @@ function Download() {
 	return (
 		<main className="bg-background">
 			<section className="px-6 pt-40 pb-16 text-center">
-				<div className="mx-auto max-w-[520px]">
-					<h1 className="text-hero">Get ReadrSync</h1>
+				<div className="mx-auto max-w-[620px]">
+					<h1 className="text-hero">Get ReadrSync on every device</h1>
 					<p className="mt-4 text-[14px] text-graphite leading-[20px]">
-						The web app is live and ready to use. Desktop installers and an
-						Android APK are generated for every release on GitHub.
+						The web app is live in any modern browser. Desktop installers for
+						Windows, macOS, and Linux, plus an Android APK, ship with every
+						GitHub release. iOS is in development.
 					</p>
 				</div>
 			</section>
