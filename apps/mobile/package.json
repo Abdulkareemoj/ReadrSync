@@ -1,7 +1,7 @@
 {
 	"name": "ReadrSync",
 	"main": "expo-router/entry",
-	"version": "0.0.1",
+	"version": "0.0.7",
 	"scripts": {
 		"dev": "expo start -c",
 		"dev-build": "expo run:android",
